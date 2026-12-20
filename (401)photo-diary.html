@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フォト・ダイアリー｜農作業や収穫品の写真とコメント</title>
+<meta name="description" content="前畑で行っている農作業の様子や収穫品（野菜）の写真や、それぞれの解説文（日誌）をまとめて掲載しています。">
+
+<!-- 検索数増加など、完成度が上がる命令 -->
+<!-- ===Googleアナリティクス=== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QBCN7C4WR8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QBCN7C4WR8');
+  </script>
+
+
+<style>
+/* ===== 基本設定 ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+               "Hiragino Kaku Gothic ProN",
+               "Yu Gothic", Meiryo, sans-serif;
+  background-color: #f5f7f8;
+  color: #333;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 1.8em;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.small {
+  font-size: 0.9em;
+  color: #555;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85em;
+  color: #666;
+  margin-top: 40px;
+}
+
+/* ===== ヘッダー ===== */
+header {
+  background: linear-gradient(135deg, #2a5d84, #3f7fb0);
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.header-inner {
+  max-width: 800px;
+  margin: auto;
+  padding: 0 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5em;
+  color: white;
+}
+
+/* ===== 写真の拡大効果 ===== */
+.photo-zoom {
+  transition: transform 0.4s ease;
+}
+
+.photo-zoom:hover {
+  transform: scale(1.08);
+}
+
+/* ===== ライトボックス ===== */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* ===== 写真ギャラリー ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 30px 0;
+  align-items: start;
+}
+
+.gallery img {
+  width: 70%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.gallery p {
+  text-align: center;
+  margin-top: 5px;
+}
+
+.card-content {
+  padding: 12px;
+}
+
+.card-content h3 {
+  font-size: 17px;
+  margin: 5px 0 8px;
+}
+
+.card-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+/* ===== 写真と説明文の2列配置 ===== */
+.photo-text-layout {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  margin: 30px 0;
+}
+
+.photo-area {
+  flex: 1;
+}
+
+.photo-area img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.text-area {
+  flex: 1;
+  padding: 10px;
+}
+
+.reverse-layout {
+  flex-direction: row-reverse;
+}
+
+/* ===== スクロールアニメーション ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.9s ease,
+              transform 0.9s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== スマートフォン対応 ===== */
+@media(max-width:600px) {
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  .photo-text-layout,
+  .reverse-layout {
+    flex-direction: column;
+  }
+
+  .photo-area,
+  .text-area {
+    width: 100%;
+  }
+}
+</style>
+
+</head>
+
+
+<body>
+<header>
+  <div class="header-inner">
+     <h1>フォト・ダイアリー｜農作業や収穫品の写真とコメント</h1>
+  </div>
+</header>
+
+<div class="container">                <!-- コンテナーに入れる、最後に</div>がある -->
+<div class="back-link">                 <!-- 「トップページに戻る」を入れる -->
+<a href="index.html">トップページに戻る</a>
+</div>
+
+<p class="small">
+公開日：2026年12月　｜　最終更新：2026年12月
+</p>
+<!-- ===メインコンテンツ=== -->
+<main>
+<!-- ★ここが重要（導入文SEO強化） -->
+<section>
+<h2>はじめに</h2>
+
+<p>
+前畑で行っている農作業の様子や収穫品（野菜）の写真や、それぞれの解説文（日誌）を掲載しています。<br>
+年毎に区切ってまとめます。
+</p>
+</section>
+<hr>
+
+<section>
+<h2>電気カルティペーター</h2>
+
+<!-- 写真と説明文の左右2列レイアウト -->
+<div class="fade-in photo-text-layout reverse-layout">
+
+  <!-- 左側：写真 -->
+  <div class="photo-area">
+    <img src="kyocera_electric_cultivator.jpg"
+         alt="京セラ電気カルティベーター"
+         class="photo-zoom">
+  </div>
+
+  <!-- 右側：説明文 -->
+  <div class="text-area">
+    <h3>京セラ電気カルティベーター</h3>
+    <p>
+      家庭菜園の土づくりに使用している電動耕うん機です。
+      小規模な畑の耕うん作業に活用しています。
+    </p>
+    <p>
+      手作業だけでは大変な土づくりも、
+      電動機械を利用することで作業の負担を軽減できます。
+    </p>
+  </div>
+</div>
+</section>
+<hr>
+
+<section>
+<h2>農作業日誌</h2>
+<hr>
+
+<h3>平成２６年（2014年）</h3>
+<div class="fade-in photo-text-layout">
+<div class="photo-area">
+   <img src="bucket_rice_cultivation.jpg" alt="バケツ水稲栽培"
+        class="photo-zoom"
+        style="width:100%;">
+   </div>
+
+<div class="text-area">
+  <h3>バケツ水稲栽培記録</h3>
+  <p>
+   (1) 2014年7月6日、水稲が成長しました!
+  </p>
+  <p>
+   (2) 2014年9月4日、水稲が実りました！
+  </p>
+  <p>
+   (3) 2014年9月10日、刈り取りして、天日干し!
+  </p>
+  <p>
+   (4) 2014年9月14日、収穫して、実数を数えました。
+  </p>
+</div>
+</div>
+<hr>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout reverse-layout">
+<div class="photo-area">
+   <img src="16_April_2022.jpg" alt="2022年4月16日植え付け"
+        class="photo-zoom"
+        style="width:100%;">
+   </div>
+
+<div class="text-area">
+  <h3>2022年4月16日植え付け・栽培記録</h3>
+  <p>
+   (1) 2022年4月16日、ミニかぶが芽を出しました!
+  </p>
+  <p>
+   (2) 2022年4月16日、多分、落花生が目を出しました！
+  </p>
+  <p>
+   (3) 2022年4月16日、アスパラガズの写真!
+  </p>
+  <p>
+   (4) 2022年4月16日、サツマイモ（品種不明）を植え付けました。
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout">
+<div class="photo-area">
+   <img src="6_May_2022.jpg" alt="ミニカブ"
+        class="photo-zoom"
+        style="width:75%;">
+   </div>
+
+<div class="text-area">
+  <h3>ミニカブ収穫記録</h3>
+  <p>
+   2022年5月6日、ミニカブを収穫しました!<br>
+   品種は忘れました。<br>
+   たくさん収穫できました！
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout reverse-layout">
+<div class="photo-area">
+   <img src="7_July_2022.jpg" alt="2022年7月7日発育状況"
+        class="photo-zoom"
+        style="width:100%;">
+   </div>
+
+<div class="text-area">
+  <h3>2022年7月7日野菜などの発育状況</h3>
+  <p>
+   (1) 2022年7月7日、大豆（枝豆）の発育状況です!
+  </p>
+  <p>
+   (2) 2022年7月7日、コキアと、?の発育状況です。
+  </p>
+  <p>
+   (3) 2022年7月7日、アスパラガズの発育状況!
+  </p>
+  <p>
+   (4) 2022年7月7日、枝豆。
+  </p>
+  <p>
+   (5) 2022年7月7日、サツマイモ（品種：多分シルクスイーツ）の発育状況です！
+  </p>
+  <p>
+   (6) 2022年7月7日、コキアの発育状況。
+　</p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout">
+<div class="photo-area">
+   <img src="16_July_2022.jpg" alt="ピーマンの収穫記録"
+        class="photo-zoom"
+        style="width:60%;">
+   </div>
+
+<div class="text-area">
+  <h3>2022年7月16日ピーマンの収穫記録</h3>
+  <p>
+  2022年7月16日、ピーマンの収穫記録です。<br>
+  綺麗なピーマンが収穫できました。
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout reverse-layout">
+<div class="photo-area">
+   <img src="7_August_2022.jpg" alt="枝豆の収穫記録"
+        class="photo-zoom"
+        style="width:75%;">
+   </div>
+
+<div class="text-area">
+  <h3>枝豆の収穫記録</h3>
+  <p>
+   2022年8月7日、枝豆を収穫しました!<br>
+   たくさん収穫できました！
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout">
+<div class="photo-area">
+   <img src="21_September_2022.jpg" alt="落花生の収穫記録"
+        class="photo-zoom"
+        style="width:60%;">
+   </div>
+
+<div class="text-area">
+  <h3>枝豆の収穫記録</h3>
+  <p>
+   2022年9月21日、落花生を収穫しました!<br>
+   たくさん収穫できました！<br>
+   （その後栽培していません。難しいです）
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout reverse-layout">
+<div class="photo-area">
+   <img src="2_October_2022.jpg" alt="サツマイモの収穫記録"
+        class="photo-zoom"
+        style="width:75%;">
+   </div>
+
+<div class="text-area">
+  <h3>サツマイモの収穫記録</h3>
+  <p>
+   2022年10月2日、サツマイモ（安納芋？）を収穫しました!<br>
+   初めてにしては、たくさん収穫できました！
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout">
+<div class="photo-area">
+   <img src="21_October_2022.jpg" alt="10月21日の植え付け記録"
+        class="photo-zoom"
+        style="width:75%;">
+   </div>
+
+<div class="text-area">
+  <h3>10月21日の植え付け記録</h3>
+  <p>
+   2022年10月21日、玉ねぎと葉物野菜を植え付けました!<br>
+   レタス、春菊、ブロッコリーなど！
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout reverse-layout">
+<div class="photo-area">
+   <img src="3_November_2022.jpg" alt="葉物野菜の生育状況"
+        class="photo-zoom"
+        style="width:75%;">
+   </div>
+
+<div class="text-area">
+  <h3>葉物野菜の生育状況</h3>
+  <p>
+   2022年11月3日、葉物野菜の生育状況です!<br>
+   いろいろ植えています！
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout">
+<div class="photo-area">
+   <img src="7_December_2022.jpg" alt="12月の東側栽培記録"
+        class="photo-zoom"
+        style="width:75%;">
+   </div>
+
+<div class="text-area">
+  <h3>12月の畑東側の栽培記録</h3>
+  <p>
+   2022年12月7日、畑東側の栽培状況です!<br>
+  </p>
+</div>
+</div>
+
+<h3>令和４年（2022年）</h3>
+<div class="fade-in photo-text-layout reverse-layout">
+<div class="photo-area">
+   <img src="23_December_2022.jpg" alt="12月23日雪の畑"
+        class="photo-zoom"
+        style="width:75%;">
+   </div>
+
+<div class="text-area">
+  <h3>12月23日の雪の畑</h3>
+  <p>
+   2022年12月23日、畑に雪が積もりました!<br>
+  </p>
+</div>
+</div>
+
+<hr>
+
+<!-- ライトボックス表示領域 -->
+<div class="lightbox" id="lightbox">
+
+  <button type="button"
+          class="lightbox-close"
+          id="lightbox-close">×</button>
+
+  <img src="kyocera_electric_cultivator.jpg"
+       alt="京セラ電気カルティベーター">
+
+</div>
+</section>
+
+<!-- 野菜の写真ギャラリー -->
+<section class="fade-in">
+  <h2>野菜の写真ギャラリー</h2>
+
+  <div class="gallery">
+
+    <div>
+      <img src="tomato.jpg" alt="トマト"
+           class="photo-zoom">
+      <div class="card-content">
+    <h3>トマトの栽培</h3>
+    <p>撮影日：6月15日</p>
+    <p>作業記録：実が赤くなり始めました。</p>
+  </div>
+    </div>
+
+    <div>
+      <img src="nasu.jpg" alt="ナス"
+           class="photo-zoom">
+      <div class="card-content">
+    <h3>ナスの栽培</h3>
+    <p>撮影日：6月20日</p>
+    <p>作業記録：実が大きく育ってきました。</p>
+  </div>
+    </div>
+
+    <div>
+      <img src="kyuri.jpg" alt="キュウリ"
+           class="photo-zoom">
+      <p>キュウリ</p>
+    </div>
+
+    <div>
+      <img src="piman.jpg" alt="ピーマン"
+           class="photo-zoom">
+      <p>ピーマン</p>
+    </div>
+
+    <div>
+      <img src="radish.jpg" alt="ラディッシュ"
+           class="photo-zoom">
+      <p>ラディッシュ</p>
+    </div>
+
+    <div>
+      <img src="ninjin.jpg" alt="ニンジン"
+           class="photo-zoom">
+      <p>ニンジン</p>
+    </div>
+
+  </div>
+</section>
+
+<hr>
+
+<div class="back-link">
+
+<a href="index.html">トップページに戻る</a>
+</div>
+
+</main>
+<footer>
+© 「重信」での農作業日記
+</footer>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.15
+  });
+
+  document.querySelectorAll(".fade-in").forEach(function(element) {
+    observer.observe(element);
+  });
+
+});
+</script>
+
+<script>
+/* ライトボックスの準備 */
+const photos = document.querySelectorAll('.photo-zoom');
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = lightbox.querySelector('img');
+const closeButton = document.getElementById('lightbox-close');
+
+/* すべての写真にクリック動作を設定 */
+photos.forEach(function(photo) {
+  photo.addEventListener('click', function() {
+    lightboxImage.src = photo.src;
+    lightboxImage.alt = photo.alt;
+    lightbox.style.display = 'flex';
+  });
+});
+
+/* ×ボタンをクリックしたとき */
+closeButton.addEventListener('click', function() {
+  lightbox.style.display = 'none';
+});
+
+/* 黒い背景をクリックしたとき */
+lightbox.addEventListener('click', function(event) {
+  if (event.target === lightbox) {
+    lightbox.style.display = 'none';
+  }
+});
+</script>
+
+</body>
+</html>
